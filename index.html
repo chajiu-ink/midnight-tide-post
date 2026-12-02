@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1822">
+  <meta name="description" content="在一座可旋转的 3D 海岛邮局里，解开一封滞留多年的来信。">
+  <title>午夜潮汐邮局</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./scene.js"></script>
+  <script defer src="./game.js"></script>
+</head>
+<body>
+  <main class="game" id="game" aria-label="午夜潮汐邮局">
+    <div class="scene" id="scene">
+      <canvas id="world" aria-label="可旋转的海岛 3D 场景"></canvas>
+      <div class="markers" id="markers">
+        <button class="marker" data-stop="buoy"><i></i><span>浮标</span></button>
+        <button class="marker" data-stop="boat"><i></i><span>旧渡船</span></button>
+        <button class="marker" data-stop="tower"><i></i><span>灯塔</span></button>
+        <button class="marker marker-post" data-stop="post"><i></i><span>邮局</span></button>
+      </div>
+    </div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="wordmark">
+        <div class="brand-icon" aria-hidden="true"><span>✦</span></div>
+        <div>潮汐邮政 <small>TIDE POST SERVICE</small></div>
+      </div>
+      <div class="top-actions">
+        <button id="sound" class="icon-button" type="button" aria-pressed="false"><span id="sound-icon" aria-hidden="true">♪</span><span id="sound-label">开启声音</span></button>
+        <button id="help" class="icon-button" type="button" aria-label="玩法说明"><span aria-hidden="true">?</span></button>
+      </div>
+    </header>
+
+    <section class="intro" aria-labelledby="title">
+      <p class="eyebrow"><span></span> 午夜值班记录</p>
+      <h1 id="title">午夜潮汐<br>邮局<span class="title-period">。</span></h1>
+      <p class="subtitle">MIDNIGHT TIDE POST</p>
+      <p class="premise" id="premise">退潮后，一封旧信浮了上来。<br>找齐三处航海信号，<br>让今晚的最后一班船把它送出去。</p>
+      <button class="primary" id="start" type="button"><span aria-hidden="true">✧</span><span id="start-label">开始巡岛</span></button>
+    </section>
+
+    <aside class="view-controls" aria-label="视角控制">
+      <button type="button" id="zoom-in" title="放大" aria-label="放大">+</button>
+      <button type="button" id="zoom-out" title="缩小" aria-label="缩小">−</button>
+      <button type="button" id="reset-view" title="还原视角" aria-label="还原视角">⟲</button>
+    </aside>
+
+    <footer class="dock">
+      <div class="dock-left">
+        <div class="compass" aria-hidden="true"><span id="needle">✧</span></div>
+        <div><div class="dock-label">航海图</div><div class="view-hint">拖动旋转 <b>·</b> 滚动缩放</div></div>
+      </div>
+      <nav class="route" aria-label="巡岛地点">
+        <button data-stop="buoy"><span class="route-icon" aria-hidden="true">≈</span><span>浮标</span></button>
+        <button data-stop="boat"><span class="route-icon" aria-hidden="true">♧</span><span>旧渡船</span></button>
+        <button data-stop="tower"><span class="route-icon" aria-hidden="true">✦</span><span>灯塔</span></button>
+        <button data-stop="post"><span class="route-icon" aria-hidden="true">✉</span><span>邮局</span></button>
+      </nav>
+      <div class="progress">
+        <div class="dock-label">信号 <strong id="progress-count">0 / 3</strong></div>
+        <div class="progress-slots" id="progress-slots" aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
+    </footer>
+
+    <dialog id="panel" aria-labelledby="panel-title">
+      <div class="paper">
+        <button class="close" id="close" type="button" aria-label="关闭">×</button>
+        <div id="panel-content"></div>
+      </div>
+    </dialog>
+    <div id="announcement" class="sr-only" aria-live="polite"></div>
+    <p id="render-message" role="status" hidden>此浏览器无法开启 3D 渲染。仍可从底部航海图继续探索。</p>
+  </main>
+</body>
+</html>
